@@ -38,6 +38,6 @@ public class GlobalExceptionHandler {
     public ResponseEntity<?> handleDuplicateKey(DataIntegrityViolationException ex) {
     return ResponseEntity
             .status(HttpStatus.CONFLICT)
-            .body(Map.of("message", "Account already used"));
+            .body(Map.of("message", "Data already exist"));
 }
 }

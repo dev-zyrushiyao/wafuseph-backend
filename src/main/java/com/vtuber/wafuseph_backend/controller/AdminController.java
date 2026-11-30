@@ -37,8 +37,6 @@ public class AdminController {
 
     @PostMapping(value="/announcement/post" , consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> postAnnouncement(@Valid @RequestPart("announcementData") AnnouncementRequest announcementRequest , @RequestPart(value = "file", required = false) Optional<MultipartFile> file ) throws IOException{
-        IO.println(announcementRequest);
-        IO.println(file);
 
         boolean posted = announcementService.createAnnouncement(announcementRequest , file);
 
@@ -53,8 +51,6 @@ public class AdminController {
     public ResponseEntity<Void> deleteAnnouncement(@PathVariable UUID id) {
         
         Optional<Announcement> searchedAnnouncement = announcementService.getAnnouncementById(id);
-        IO.println(id);
-        IO.println(searchedAnnouncement);
         if (searchedAnnouncement.isEmpty()) {
         return ResponseEntity.notFound().build();
         }

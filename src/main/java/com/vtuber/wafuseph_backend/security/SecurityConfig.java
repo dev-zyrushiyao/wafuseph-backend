@@ -30,8 +30,9 @@ public class SecurityConfig {
                 .requestMatchers( HttpMethod.POST, "/api/users/login" , "/api/users/register").permitAll()
                 .requestMatchers( HttpMethod.POST, "/api/contact/**").permitAll()
                 .requestMatchers( HttpMethod.GET, "/api/visitor/**").permitAll() //visitor main webpage fetch announcements
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
-                .requestMatchers("/api/auth/**").hasAnyRole("USER" , "ADMIN")
+                .requestMatchers("/api/admin/**").hasAnyRole("ADMIN")
+                .requestMatchers("/api/editor/**").hasAnyRole("ADMIN" , "EDITOR")
+                .requestMatchers("/api/auth/**").hasAnyRole("USER" , "EDITOR", "ADMIN")
                 .anyRequest().authenticated()
             )
             .sessionManagement(session -> session

@@ -13,6 +13,8 @@ import com.vtuber.wafuseph_backend.DTO.AnnouncementRequest;
 import com.vtuber.wafuseph_backend.model.Announcement;
 import com.vtuber.wafuseph_backend.repository.AnnouncementRepo;
 
+import jakarta.transaction.Transactional;
+
 @Service 
 public class AnnouncementService {
     
@@ -73,5 +75,24 @@ public class AnnouncementService {
             return true;
         }
         return false;
+    }
+
+    
+    @Transactional
+    public boolean updateAnnouncement(AnnouncementRequest announcementRequest, UUID id){
+        Optional<Announcement> optionalAnnouncement = announcementRepo.findById(id);
+        if (optionalAnnouncement.isEmpty()) {
+            return false;
+        }
+
+        Announcement announcement = optionalAnnouncement.get();
+        announcement.setTitle(announcementRequest.title());
+        announcement.setSubTitle(announcementRequest.subTitle());
+        announcement.setContent(announcementRequest.content());
+        announcement.setSlug(announcementRequest.slug());
+
+        announcementRepo.save(announcement);
+        
+        return true;
     }
 }
