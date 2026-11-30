@@ -3,6 +3,7 @@ package com.vtuber.wafuseph_backend.service;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -32,8 +33,19 @@ public class AnnouncementService {
        return announcemenList;
     }
 
+   
+    public void deleteAnnouncement(UUID id){
+        announcementRepo.deleteById(id);
+    }
+
     public Optional<Announcement> getAnnouncementBySlug(String slug){
         Optional<Announcement> announcement = announcementRepo.findBySlug(slug);
+
+        return announcement;
+    }
+
+    public Optional<Announcement> getAnnouncementById(UUID id){
+        Optional<Announcement> announcement = announcementRepo.findById(id);
 
         return announcement;
     }
