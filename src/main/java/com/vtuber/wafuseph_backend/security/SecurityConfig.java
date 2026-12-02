@@ -27,8 +27,9 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/error").permitAll()
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers( HttpMethod.POST, "/api/users/login" , "/api/users/register").permitAll()
-                .requestMatchers( HttpMethod.POST, "/api/contact/**").permitAll()
+                .requestMatchers( HttpMethod.POST, "/api/users/login" , "/api/users/register").permitAll() //cms registration
+                .requestMatchers( HttpMethod.GET, "/api/users/verify-email").permitAll() //cms email verification
+                .requestMatchers( HttpMethod.POST, "/api/contact/**").permitAll() //main page contact form submission 
                 .requestMatchers( HttpMethod.GET, "/api/visitor/**").permitAll() //visitor main webpage fetch announcements
                 .requestMatchers("/api/admin/**").hasAnyRole("ADMIN")
                 .requestMatchers("/api/editor/**").hasAnyRole("ADMIN" , "EDITOR")

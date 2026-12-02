@@ -12,5 +12,6 @@ import com.vtuber.wafuseph_backend.model.UserAccount;
 @Repository 
 public interface  UserAccountRepo extends JpaRepository<UserAccount, UUID> {
     Optional<UserAccount> findByEmail(String email);
+    Optional<UserAccount> findByVerificationToken(String verificationToken);
   
 }

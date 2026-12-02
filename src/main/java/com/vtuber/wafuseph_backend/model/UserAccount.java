@@ -42,6 +42,8 @@ public class UserAccount {
     @Column (length=20, nullable=false)
     private String name;
 
+    @NotNull
+    @Column (nullable=false)
     @Enumerated(EnumType.STRING)
     private Gender gender;
 
@@ -68,6 +70,14 @@ public class UserAccount {
     protected void onUpdate() {
         this.updatedAt = Instant.now();
     }
+
+    // email verification registraiton
+    @Column(nullable=false)
+    private boolean emailVerified = false;
+
+    private String verificationToken;
+
+    private Instant verificationTokenExpiry;
 
     
 }
