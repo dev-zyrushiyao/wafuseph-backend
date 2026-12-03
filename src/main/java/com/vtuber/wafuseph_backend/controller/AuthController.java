@@ -10,17 +10,22 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.vtuber.wafuseph_backend.DTO.ContactResponse;
 import com.vtuber.wafuseph_backend.model.Announcement;
 import com.vtuber.wafuseph_backend.service.AnnouncementService;
+import com.vtuber.wafuseph_backend.service.ContactService;
+
 
 @RestController 
 @RequestMapping ("/api/auth/view")
 public class AuthController {
 
     private final AnnouncementService announcementService;
+    private final ContactService contactService;
 
-    public AuthController(AnnouncementService announcementService){
+    public AuthController(AnnouncementService announcementService, ContactService contactService){
         this.announcementService = announcementService;
+        this.contactService = contactService;
     }
 
     @GetMapping("/announcements")
@@ -36,6 +41,14 @@ public class AuthController {
         // Optional<Announcement> announcement = announcementService.getAnnouncementById(id);
         return announcementService.getAnnouncementById(id).map(ResponseEntity:: ok).orElseGet(()-> ResponseEntity.notFound().build());
     }
+
+    @GetMapping("/contacts")
+    public ResponseEntity<List<ContactResponse>> getContacts() {
+        List<ContactResponse> contacts = contactService.getContacts();
+        
+        return ResponseEntity.status(HttpStatus.OK).body(contacts);
+    }
+    
 
     
 }

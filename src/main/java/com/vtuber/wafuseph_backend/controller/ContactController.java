@@ -14,6 +14,7 @@ import com.vtuber.wafuseph_backend.service.ContactService;
 
 import jakarta.validation.Valid;
 
+//Sending contact form from the Main Website, viewing contact/inquiry is used in AuthController
 @RestController
 @RequestMapping("/api/contact")
 public class ContactController {
